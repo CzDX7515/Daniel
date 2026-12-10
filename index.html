@@ -1,0 +1,1405 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>学习规划 · 高本贯通成长路线</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@500;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+  :root{
+    --cream:#faf6ee;
+    --cream2:#f3ebdc;
+    --ink:#2c3b45;
+    --ink2:#5d7079;
+    --ink3:#6b6557;
+    --card:#fffdf8;
+    --line:#e6d9c0;
+    --blue:#6e8da4;
+    --blue-l:#93b0c4;
+    --tan:#b99a74;
+    --tan-l:#dcc6a4;
+    --blue-soft:#eaf0f4;
+    --shadow:0 1px 2px rgba(44,59,69,.05), 0 12px 26px -20px rgba(44,59,69,.28);
+    --shadow-hi:0 2px 5px rgba(44,59,69,.07), 0 18px 34px -22px rgba(44,59,69,.34);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    font-family:"Noto Sans SC",-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(900px 460px at 88% -10%, rgba(110,141,164,.10) 0%, rgba(110,141,164,0) 62%),
+      radial-gradient(720px 420px at 0% 4%, rgba(185,154,116,.14) 0%, rgba(185,154,116,0) 58%),
+      linear-gradient(180deg,#f9f4ea 0%,#f5eee0 55%,#f1e9d8 100%);
+    line-height:1.6;
+    min-height:100vh;
+    background-repeat:no-repeat;background-size:100% 100%;
+  }
+
+  /* ---------- 顶部：奶白 · 极简 ---------- */
+  header.top{
+    position:sticky;top:0;z-index:30;
+    color:var(--ink);
+    background:rgba(251,248,241,.94);
+    -webkit-backdrop-filter:saturate(1.05) blur(10px);backdrop-filter:saturate(1.05) blur(10px);
+    border-bottom:1px solid #e8ddc9;
+  }
+  .top-in{
+    max-width:1120px;margin:0 auto;padding:17px 22px 13px;
+    display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;
+  }
+  .brand{display:flex;flex-direction:column;gap:3px;min-width:0}
+  .brand .kicker{display:flex;align-items:center;gap:0}
+  .kicker .bar{display:none}
+  .kicker span{font-size:10px;letter-spacing:.24em;color:var(--blue);text-transform:uppercase}
+  h1{
+    font-family:"Noto Serif SC",serif;font-weight:600;font-size:24px;letter-spacing:.05em;
+    line-height:1.3;color:#28363f;
+  }
+  .sub{font-size:11.5px;color:var(--ink3);letter-spacing:.04em}
+
+  .head-stats{margin-left:auto;display:flex;align-items:center;gap:20px}
+  .stat{display:flex;flex-direction:column;align-items:flex-end;gap:1px}
+  .stat b{font-family:"Noto Serif SC",serif;font-size:18px;font-weight:600;line-height:1.15;color:#33434d;font-variant-numeric:tabular-nums}
+  .stat span{font-size:10px;color:var(--ink3);letter-spacing:.1em}
+  .ring-wrap{display:none}
+
+  /* ---------- 筛选 ---------- */
+  .filters{
+    max-width:1120px;margin:0 auto;padding:0 22px 12px;
+    display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;
+  }
+  .filters .lbl{font-size:10.5px;color:var(--ink3);letter-spacing:.12em;margin-right:-2px}
+  .sel{
+    appearance:none;-webkit-appearance:none;
+    font-family:inherit;font-size:12.5px;color:#3a4a55;
+    background:#fffdf8 url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6'><path d='M1 1l4 4 4-4' fill='none' stroke='%23968f80' stroke-width='1.4' stroke-linecap='round'/></svg>") no-repeat right 10px center;
+    border:1px solid var(--line);border-radius:7px;padding:6px 28px 6px 11px;
+    cursor:pointer;transition:border-color .18s,box-shadow .18s;
+  }
+  .sel:hover{border-color:#d8cdb9}
+  .sel:focus{outline:none;border-color:var(--blue-l);box-shadow:0 0 0 3px rgba(100,135,159,.14)}
+  .btn{
+    font-family:inherit;font-size:12.5px;color:#52646f;
+    background:#fffdf8;border:1px solid var(--line);border-radius:7px;
+    padding:6px 13px;cursor:pointer;transition:.18s;
+  }
+  .btn:hover{color:#2c3b45;border-color:#d8cdb9}
+  .btn.ghost{margin-left:auto;color:#726b5d}
+  .btn.ghost:hover{color:#a9605a;border-color:#e6c9c2}
+  .btn.solid{color:#fdfaf4;border-color:var(--blue);background:var(--blue)}
+  .btn.solid:hover{background:#7d9cb3;border-color:#7d9cb3;color:#fdfaf4}
+  .btn:disabled{opacity:.4;cursor:not-allowed}
+
+  /* ---------- 学习时钟 ---------- */
+  .clockbar{
+    max-width:1120px;margin:0 auto;padding:11px 22px 12px;
+    display:flex;flex-wrap:wrap;align-items:center;gap:9px 11px;
+    border-top:1px solid #f2ecdf;
+  }
+  .clk-label{font-size:10.5px;color:var(--ink3);letter-spacing:.12em}
+  .live-dot{width:5px;height:5px;border-radius:50%;background:var(--blue);display:none;flex:none}
+  .clockbar.playing .live-dot{display:block}
+  #cTime{
+    font-size:18px;font-weight:500;letter-spacing:.09em;color:#33434d;
+    font-variant-numeric:tabular-nums;min-width:104px;line-height:1.2;transition:color .2s;
+  }
+  .clockbar.playing #cTime{color:var(--blue)}
+  .clk-stat{font-size:11px;color:var(--ink3);white-space:nowrap}
+  .clk-stat b{color:#4b5d68;font-weight:500;font-variant-numeric:tabular-nums}
+  .clk-sep{width:1px;height:14px;background:#efe8db;display:block}
+
+  /* ---------- 学习记录 ---------- */
+  .logbar{
+    max-width:1120px;margin:0 auto;padding:9px 22px 12px;
+    border-top:1px solid #f2ecdf;
+  }
+  .logbox{
+    display:flex;align-items:center;gap:11px;
+    padding:6px 8px 6px 12px;border-radius:9px;
+    background:#faf4e8;border:1px solid #efe7d6;
+  }
+  .log-title{flex:none;font-size:10px;letter-spacing:.14em;color:#726b5d}
+  .log-sum{font-size:10px;color:#726b5d;flex:none;font-variant-numeric:tabular-nums}
+  .btn.tiny{font-size:11px;padding:3px 10px;border-radius:999px}
+  .log-strip{
+    flex:1;min-width:0;display:flex;align-items:center;gap:7px;
+    overflow-x:auto;overflow-y:hidden;padding:1px 2px 3px;scrollbar-width:thin;
+  }
+  .log-strip::-webkit-scrollbar{height:3px}
+  .log-strip::-webkit-scrollbar-thumb{background:#e0d7c5;border-radius:2px}
+  .log-strip::-webkit-scrollbar-track{background:transparent}
+  .rec{
+    display:flex;align-items:center;gap:8px;flex:none;
+    padding:2px 5px 2px 6px;border-radius:999px;
+    background:#fffdf8;border:1px solid #efe7d8;
+    transition:.18s;
+  }
+  .rec:hover{border-color:#dfd5c3;background:#fffefb}
+  .rec-tag{font-size:10px;padding:1px 8px;border-radius:999px;flex:none;font-weight:500;letter-spacing:.02em}
+  .rec-dur{font-size:11px;font-variant-numeric:tabular-nums;color:#3a4a55;white-space:nowrap}
+  .rec-when{color:#726b5d;font-size:10px;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .rec-del{border:none;background:none;color:#8a8578;cursor:pointer;font-size:13px;line-height:1;padding:0 4px;border-radius:999px;transition:.15s}
+  .rec-del:hover{color:#a9605a}
+  .log-empty{font-size:11px;color:#726b5d;white-space:nowrap;letter-spacing:.02em;padding:2px 4px}
+
+  /* ---------- 主体 ---------- */
+  main{max-width:1120px;margin:0 auto;padding:24px 22px 84px}
+
+  .stage{position:relative;padding-left:28px;margin-bottom:40px}
+  .stage::before{
+    content:'';position:absolute;left:6px;top:12px;bottom:-40px;width:2px;border-radius:2px;
+    background:linear-gradient(180deg,rgba(110,141,164,.3),rgba(185,154,116,.18),rgba(185,154,116,0));
+  }
+  .stage:last-child::before{display:none}
+  .stage-dot{
+    position:absolute;left:0;top:7px;width:14px;height:14px;border-radius:50%;
+    background:#fbf8f1;border:2px solid rgba(110,141,164,.45);
+    box-shadow:0 0 0 4px #fbf8f1;transition:.25s;
+  }
+  .stage.is-active .stage-dot{
+    border-color:var(--blue);background:linear-gradient(135deg,#93b0c4,#5f7f96);
+    box-shadow:0 0 0 5px rgba(110,141,164,.14);
+  }
+  .stage.is-clear .stage-dot{
+    border-color:#c6a780;background:linear-gradient(135deg,#e2cfb0,#b99a74);
+    box-shadow:0 0 0 5px rgba(185,154,116,.14);
+  }
+
+  .stage-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:7px 13px;margin-bottom:4px}
+  .stage-idx{font-family:"Noto Serif SC",serif;font-size:12px;color:var(--blue);letter-spacing:.16em}
+  .stage-name{font-family:"Noto Serif SC",serif;font-size:18px;font-weight:700;letter-spacing:.04em;color:#2c3b45}
+  .stage-range{font-size:11.5px;color:var(--ink3);letter-spacing:.05em}
+  .stage-prog{display:flex;align-items:center;gap:10px;margin:9px 0 18px;max-width:350px}
+  .bar{position:relative;flex:1;height:5px;border-radius:999px;background:rgba(44,59,69,.1);overflow:hidden}
+  .bar i{position:absolute;left:0;top:0;bottom:0;display:block;border-radius:999px;
+    background:linear-gradient(90deg,var(--blue-l),var(--blue));transition:width .5s ease}
+  .bar-num{font-size:11px;color:var(--ink3);font-variant-numeric:tabular-nums;white-space:nowrap}
+
+  .months{display:flex;flex-direction:column;gap:24px}
+
+  .mgroup{scroll-margin-top:210px}
+  .mhead{display:flex;align-items:baseline;gap:9px;margin-bottom:11px;padding:0 0 0 2px;background:none;border:none}
+  .mhead h3{
+    position:relative;padding-left:10px;
+    font-family:"Noto Serif SC",serif;font-size:15.5px;font-weight:700;letter-spacing:.06em;color:#3a4a55;
+  }
+  .mhead h3::before{
+    content:'';position:absolute;left:0;top:50%;transform:translateY(-50%);
+    width:3px;height:14px;border-radius:2px;
+    background:linear-gradient(180deg,var(--blue-l),var(--blue));
+  }
+  .mcount{margin-left:auto;font-size:11px;color:var(--ink3);font-variant-numeric:tabular-nums;letter-spacing:.03em}
+  .mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(246px,1fr));gap:13px}
+
+  .card{
+    position:relative;overflow:hidden;
+    background:linear-gradient(180deg,#fffdf8 0%,#fbf6ea 100%);
+    border:1px solid rgba(44,59,69,.09);border-radius:14px;
+    padding:16px 16px 8px;box-shadow:var(--shadow);
+    transition:transform .22s ease,border-color .22s,box-shadow .22s;
+  }
+  .card::before{
+    content:'';position:absolute;left:0;top:0;right:0;height:3px;
+    background:var(--tc,#dcd4c6);opacity:.8;
+  }
+  .card:hover{transform:translateY(-2px);border-color:rgba(110,141,164,.32);box-shadow:var(--shadow-hi)}
+  .card.now{background:linear-gradient(180deg,#fdf8ec 0%,#fffdf8 100%);border-color:rgba(110,141,164,.34)}
+  .card-head{display:flex;align-items:center;gap:8px;padding:4px 0 9px;border-bottom:1px solid rgba(44,59,69,.08)}
+  .card-head h3{font-size:14.5px;font-weight:500;letter-spacing:.03em}
+  .badge{
+    font-size:9.5px;padding:1px 8px;border-radius:999px;letter-spacing:.12em;
+    background:rgba(185,154,116,.13);color:#8b6f4d;border:1px solid rgba(185,154,116,.3);
+  }
+  .wk-name{font-size:10.5px;letter-spacing:.18em;color:#726b5d}
+  .wk-num{margin-left:auto;font-size:10px;color:#726b5d;font-variant-numeric:tabular-nums;letter-spacing:.04em}
+  .card.is-clear{background:linear-gradient(180deg,#f2f7fa 0%,#fffdf8 100%)}
+  .card.is-clear .wk-name,.card.is-clear .wk-num{color:var(--blue)}
+
+  .task{display:flex;align-items:flex-start;gap:9px;padding:10px 2px;border-bottom:1px dashed rgba(44,59,69,.09);cursor:pointer;user-select:none}
+  .task:last-child{border-bottom:none;padding-bottom:12px}
+  .task input{position:absolute;opacity:0;width:0;height:0}
+  .box{
+    flex:none;width:17px;height:17px;margin-top:2px;border:1.5px solid #d3c4ac;border-radius:5px;
+    display:flex;align-items:center;justify-content:center;transition:.18s;background:#fffdf8;
+  }
+  .box::after{
+    content:'';width:9px;height:5px;border-left:1.8px solid #fff;border-bottom:1.8px solid #fff;
+    transform:rotate(-45deg) scale(.4);opacity:0;transition:.18s;margin-top:-2px;
+  }
+  .task:hover .box{border-color:var(--blue)}
+  .task.done .box{
+    background:linear-gradient(135deg,#93b0c4,#5f7f96);border-color:transparent;
+  }
+  .task.done .box::after{opacity:1;transform:rotate(-45deg) scale(1)}
+  .txt{flex:1;font-size:13px;color:#33434d;line-height:1.6;word-break:break-word}
+  .task.done .txt{color:#726b5d;text-decoration:line-through;text-decoration-thickness:1px;text-decoration-color:#dbd5c8}
+  .tag{
+    flex:none;font-size:10px;padding:1.5px 8px;border-radius:999px;white-space:nowrap;
+    margin-top:2px;letter-spacing:.04em;font-weight:500;
+  }
+  .task.done .tag{opacity:.42}
+
+  .empty{
+    text-align:center;padding:34px 12px;color:var(--ink3);font-size:13px;
+    border:1px dashed rgba(44,59,69,.14);border-radius:14px;background:rgba(255,253,248,.6);color:var(--ink3);
+  }
+
+  footer{
+    max-width:1120px;margin:0 auto;padding:0 22px 46px;
+    display:flex;flex-wrap:wrap;gap:10px;align-items:center;
+    font-size:11.5px;color:#726b5d;letter-spacing:.04em;
+  }
+  footer .dot{width:3px;height:3px;border-radius:50%;background:#d3cabb}
+  @keyframes flash{
+    0%,100%{ box-shadow:none }
+    50%{ box-shadow:0 0 0 3px rgba(184,144,47,.35) }
+  }
+  .mgroup.flash{ animation:flash 1.2s ease; border-radius:14px; }
+  .toast{
+    position:fixed;left:50%;bottom:26px;transform:translate(-50%,14px);
+    background:#33434d;color:#fbf7ef;font-size:12.5px;
+    border:1px solid rgba(255,253,249,.14);
+    padding:9px 18px;border-radius:999px;opacity:0;pointer-events:none;
+    box-shadow:0 16px 34px -16px rgba(44,59,69,.7);
+    transition:.3s;z-index:60;letter-spacing:.04em;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  .task input:focus-visible + .box,
+  .btn:focus-visible,
+  .sel:focus-visible,
+  .rec-del:focus-visible{
+    outline:2px solid var(--blue);
+    outline-offset:2px;
+  }
+
+  @media (max-width:720px){
+    .top-in{padding:14px 16px 9px;gap:10px}
+    h1{font-size:22px}
+    .head-stats{margin-left:0;width:100%;justify-content:space-between;gap:10px;padding-top:4px}
+    .stat{align-items:flex-start}
+    .stat b{font-size:17px}
+    .filters{padding:0 16px 11px}
+    .clockbar{padding:8px 16px 10px;gap:7px 9px}
+    #cTime{font-size:17px;min-width:94px}
+    .logbar{padding:8px 16px 12px;gap:8px}
+    .log-sum{display:none}
+    .btn.ghost{margin-left:0}
+    main{padding:20px 16px 64px}
+    .stage{padding-left:22px}
+    .stage::before{left:5px}
+    .mgrid{grid-template-columns:1fr}
+    footer{padding:0 16px 36px}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <div class="brand">
+      <div class="kicker"><i class="bar"></i><span>Study Roadmap</span></div>
+      <h1>学习规划</h1>
+      <div class="sub" id="subLine">高本贯通成长路线 · 2026.12 — 2030.06</div>
+    </div>
+    <div class="head-stats">
+      <div class="stat"><b id="sDone">0</b><span>已完成</span></div>
+      <div class="stat"><b id="sLeft">0</b><span>待完成</span></div>
+      <div class="stat"><b id="sRate">0%</b><span>总进度</span></div>
+      <div class="ring-wrap">
+        <svg class="ring" viewBox="0 0 60 60" aria-hidden="true">
+          <circle class="bg" cx="30" cy="30" r="25"></circle>
+          <circle class="fg" id="ringFg" cx="30" cy="30" r="25" stroke-dasharray="157.1" stroke-dashoffset="157.1"></circle>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <div class="filters">
+    <span class="lbl">筛选</span>
+    <select class="sel" id="fStage" aria-label="按学期筛选"></select>
+    <select class="sel" id="fMonth" aria-label="按月份筛选"></select>
+    <select class="sel" id="fStatus" aria-label="按状态筛选">
+      <option value="all">全部状态</option>
+      <option value="todo">未完成</option>
+      <option value="done">已完成</option>
+    </select>
+    <button class="btn" id="btnJump" type="button">回到本月</button>
+    <button class="btn ghost" id="btnReset" type="button">重置进度</button>
+  </div>
+  <div class="clockbar" id="clockbar">
+    <span class="clk-label">学习时钟</span>
+    <select class="sel" id="cSubject" aria-label="本次学习内容"></select>
+    <i class="live-dot"></i>
+    <span id="cTime">00:00:00</span>
+    <button class="btn solid" id="cToggle" type="button">开始</button>
+    <button class="btn" id="cSave" type="button" disabled>结束并记录</button>
+    <i class="clk-sep"></i>
+    <span class="clk-stat">今日 <b id="cToday">0</b></span>
+    <span class="clk-stat">本周 <b id="cWeek">0</b></span>
+    <span class="clk-stat">累计 <b id="cAll">0</b></span>
+  </div>
+  <div class="logbar">
+    <div class="logbox">
+      <span class="log-title">学习记录</span>
+      <span class="log-sum" id="logSum">共 0 次</span>
+      <div class="log-strip" id="logList"></div>
+      <button class="btn tiny ghost" id="logClear" type="button">清空</button>
+    </div>
+  </div>
+</header>
+
+<main id="board"></main>
+
+<footer>
+  <span>进度保存在本机浏览器（localStorage），刷新或关掉再打开都不会丢</span>
+  <i class="dot"></i>
+  <span>换设备或清缓存会重置</span>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ===================== 数据 ===================== */
+const TAG_TINT = {
+  'C语言':  ['#e9eff8','#3f6390'],
+  '数据结构':['#e7f1ea','#3d6b50'],
+  'HCIP':   ['#f0e9f5','#6f4a86'],
+  '六级':   ['#fbeee7','#a05a38'],
+  '网页':   ['#e6f0f4','#3b7488'],
+  '小程序': ['#eef0f7','#4a5586'],
+  'C++':    ['#eceaf4','#4a4a7a'],
+  '转段考': ['#f8e6e6','#9c3a3a'],
+  '毕设':   ['#f5efe2','#8a6d33'],
+  '规划':   ['#eeeeea','#6b6b63'],
+  '学分':   ['#eeeeea','#6b6b63'],
+  '验收':   ['#eeeeea','#6b6b63']
+};
+
+const PLAN = [
+  {
+    id:'s1', name:'大二上 · 起跑', range:'2026.12 — 2027.01', months:[
+      {key:'2026-12', label:'2026 年 12 月', weeks:[
+        {w:'第 1 周', t:[
+          ['装 VS Code + MinGW，gcc 跑通 hello world','C语言'],
+          ['六级词汇第二轮收尾，每天 60 词','六级'],
+          ['用 App 测一次词汇量，记下起点数字','六级'],
+          ['向教务或学长要两套转段考往年真题','转段考'],
+          ['列清每门课的考核方式（考试／大作业／平时分）','学分']
+        ]},
+        {w:'第 2 周', t:[
+          ['C 语言阶段 0：编译四步、数据类型、sizeof','C语言'],
+          ['C 语言阶段 0：运算符与类型转换，10 道基础题','C语言'],
+          ['掐 130 分钟做一套六级真题，记下四段分','六级'],
+          ['每门考试课列第一轮复习提纲（按章写考点）','学分']
+        ]},
+        {w:'第 3 周', t:[
+          ['C 语言：分支与循环，20 道小题不看书作答','C语言'],
+          ['六级听力：精听 2 篇，听写 + 跟读','六级'],
+          ['期末：把背诵型内容过一遍（网络基础、安全法规）','学分'],
+          ['拿 2027 春季校历，确认期末周与开学日','规划']
+        ]},
+        {w:'第 4 周', t:[
+          ['期末冲刺：往年卷或练习册各做 1 套','学分'],
+          ['六级词汇每天 60 词，跨年也别断','六级'],
+          ['C 语言：前三周错题全部重做一遍','C语言'],
+          ['把 2 月寒假的 C 语言四周课表排进日历','规划']
+        ]}
+      ]},
+      {key:'2027-01', label:'2027 年 1 月', weeks:[
+        {w:'第 1 周', t:[
+          ['期末考试第一科（1 月上旬）','学分'],
+          ['六级词汇 60 词/天，重点看熟词僻义','六级'],
+          ['C 语言阶段 1：printf/scanf 格式控制符，10 题','C语言']
+        ]},
+        {w:'第 2 周', t:[
+          ['期末考试收尾，确认无挂科','学分'],
+          ['C 语言：流程控制与循环嵌套，20 题','C语言'],
+          ['手写水仙花数、百钱百鸡、素数筛','C语言']
+        ]},
+        {w:'第 3 周（寒假开始）', t:[
+          ['C 语言：一维数组与冒泡／选择排序，各写 2 遍','C语言'],
+          ['六级听力：四级短篇 3 篇精听，逐句跟读','六级'],
+          ['定寒假作息：每天 4 小时 C 语言，固定时段','规划']
+        ]},
+        {w:'第 4 周', t:[
+          ['C 语言：二维数组矩阵题 10 道','C语言'],
+          ['字符数组与字符串函数，strlen/strcpy/strcmp 自己实现','C语言'],
+          ['六级词汇：整理 300 个顽固词清单','六级']
+        ]}
+      ]}
+    ]
+  },
+  {
+    id:'s2', name:'寒假攻坚 · C 语言一轮打完', range:'2027.02　全年压力最大的 4 周', months:[
+      {key:'2027-02', label:'2027 年 2 月 · 寒假', weeks:[
+        {w:'第 1 周', t:[
+          ['数组整周：一维／二维遍历与边界，8 道题','C语言'],
+          ['字符数组专攻：输入带空格、字符串逆序、统计字符','C语言'],
+          ['六级词汇第三轮启动，只留 300 个顽固词','六级']
+        ]},
+        {w:'第 2 周', t:[
+          ['函数：值传递、数组作参数、return 与形参陷阱','C语言'],
+          ['递归：阶乘、斐波那契、汉诺塔，画出调用栈','C语言'],
+          ['六级每天 1 小时阅读或听力，不能停','六级']
+        ]},
+        {w:'第 3 周', t:[
+          ['指针整周专攻，25 题：指针与数组、指针作参数','C语言'],
+          ['指针与字符串：字符指针、指针数组、多级指针','C语言'],
+          ['函数指针与回调认识一下，能读懂即可','C语言'],
+          ['六级：本周只背词 + 每天 1 篇阅读','六级']
+        ]},
+        {w:'第 4 周', t:[
+          ['结构体 + 预处理 + 文件读写（fopen/fprintf）','C语言'],
+          ['综合项目：学生成绩管理（结构体 + 文件存档）','C语言'],
+          ['模拟卷 2 套，C 语言稳定在 40/50','C语言'],
+          ['写一页「C 语言错题类型清单」，开学后按它刷题','C语言']
+        ]}
+      ]}
+    ]
+  },
+  {
+    id:'s3', name:'双线交替 · HCIP + 六级', range:'2027.02 底 — 2027.06', months:[
+      {key:'2027-03', label:'2027 年 3 月', weeks:[
+        {w:'第 1 周', t:[
+          ['前置补课：防火墙体系与策略匹配顺序','HCIP'],
+          ['前置补课：密码学基础（对称／非对称／哈希）','HCIP'],
+          ['定本周节奏：一三五 HCIP 两小时，二四六级两小时','规划']
+        ]},
+        {w:'第 2 周', t:[
+          ['前置补课：PKI 证书链与数字签名','HCIP'],
+          ['模块 1 高可靠 7%：双机热备原理','HCIP'],
+          ['六级每周 1 套阅读，严格限时','六级'],
+          ['每天 45 分钟六级碎片：词汇 20 分 + 听力 25 分','六级']
+        ]},
+        {w:'第 3 周', t:[
+          ['模块 2 流量管理 5%：带宽管理、连接数限制','HCIP'],
+          ['双机热备实验配通，断主切备不掉线','HCIP'],
+          ['C 语言每周 1 套限时模拟（50 分钟）','C语言']
+        ]},
+        {w:'第 4 周', t:[
+          ['六级报名（3 月中下旬，以教务通知为准）','六级'],
+          ['HCIP 本月错题复盘，整理成一页笔记','HCIP'],
+          ['C 语言：把模拟卷错题对应到知识点重学','C语言']
+        ]}
+      ]},
+      {key:'2027-04', label:'2027 年 4 月', weeks:[
+        {w:'第 1 周', t:[
+          ['模块 3 虚拟系统 6%，做互访实验','HCIP'],
+          ['六级每周 2 套阅读，做完必须逐句对答案','六级'],
+          ['每天 45 分钟六级碎片，听力优先','六级']
+        ]},
+        {w:'第 2 周', t:[
+          ['模块 4 智能选路 6%，多出口实验','HCIP'],
+          ['六级作文第 1 篇，背熟 3 个开头模板','六级'],
+          ['C 语言每周 1 套限时模拟','C语言']
+        ]},
+        {w:'第 3 周', t:[
+          ['模块 5 IPSec VPN 13%（本月最重）：阶段一与阶段二','HCIP'],
+          ['IPSec 感兴趣流与 NAT 穿越，先看两遍原理','HCIP'],
+          ['六级阅读 2 套，错题按题型归类','六级']
+        ]},
+        {w:'第 4 周', t:[
+          ['IPSec 站点到站点实验，抓包看 IKE 与 ESP','HCIP'],
+          ['六级作文第 2 篇，限时 30 分钟','六级'],
+          ['HCIP 本月错题复盘，标出没听懂的两块','HCIP']
+        ]}
+      ]},
+      {key:'2027-05', label:'2027 年 5 月', weeks:[
+        {w:'第 1 周', t:[
+          ['模块 6 SSL VPN 9%：Web 与网络扩展两种模式','HCIP'],
+          ['模块 7 攻击防范 12%：单包攻击与 DDoS 防范','HCIP'],
+          ['六级转入冲刺：每周 10—12 小时','六级']
+        ]},
+        {w:'第 2 周', t:[
+          ['模块 8 渗透与漏洞防御 10%，用 Kali 打一遍','HCIP'],
+          ['模块 9 内容安全 12%：URL／文件过滤、反病毒','HCIP'],
+          ['六级整套真题 1 套（130 分钟含作文翻译）','六级']
+        ]},
+        {w:'第 3 周', t:[
+          ['模块 10 应急响应 5%','HCIP'],
+          ['模块 11 NAC 15%（单模块最大分值），准入实验','HCIP'],
+          ['六级真题第 2 套，作文限时写','六级']
+        ]},
+        {w:'第 4 周', t:[
+          ['HCIP 模拟考 2 套，稳定 850/1000 以上','HCIP'],
+          ['考 H12-725（排 5 月中下旬，避开期末周）','HCIP'],
+          ['C 语言 1 套限时模拟，维持手感','C语言']
+        ]}
+      ]},
+      {key:'2027-06', label:'2027 年 6 月', weeks:[
+        {w:'第 1 周', t:[
+          ['六级冲刺：整套真题 2 套，全部严格计时','六级'],
+          ['作文翻译各写 3 篇，找老师或 AI 改','六级'],
+          ['期末复习启动，先过最容易挂的那门','学分']
+        ]},
+        {w:'第 2 周', t:[
+          ['六级笔试（6 月中旬），目标 480','六级'],
+          ['考前 3 天只做 1 套保持手感，不加新题','六级']
+        ]},
+        {w:'第 3 周', t:[
+          ['期末考试复习（专业课优先）','学分'],
+          ['C 语言每周 1 套模拟维持手感','C语言']
+        ]},
+        {w:'第 4 周', t:[
+          ['期末考试','学分'],
+          ['六级估分复盘，没到 480 就定 12 月二刷','六级']
+        ]}
+      ]}
+    ]
+  },
+  {
+    id:'s4', name:'暑假 · 数据结构 + 网页', range:'2027.07 — 2027.08', months:[
+      {key:'2027-07', label:'2027 年 7 月', weeks:[
+        {w:'第 1 周', t:[
+          ['数据结构：顺序表初始化／插入／删除／查找／扩容','数据结构'],
+          ['手写 4 道顺序表题，全部能编译通过','数据结构'],
+          ['网页：HTML 语义标签与表单，做一个登记页','网页']
+        ]},
+        {w:'第 2 周', t:[
+          ['数据结构：单链表头插尾插、就地逆置、合并有序表','数据结构'],
+          ['单链表 6 道手写题，重点练指针断链顺序','数据结构'],
+          ['网页：CSS 盒模型与 flex，把登记页排好看','网页']
+        ]},
+        {w:'第 3 周', t:[
+          ['数据结构：双向链表与循环链表','数据结构'],
+          ['网页：position 定位，做一张响应式作品页','网页'],
+          ['本周复盘：链表类题目错在哪，写三条经验','数据结构']
+        ]},
+        {w:'第 4 周', t:[
+          ['数据结构：顺序栈、链栈、括号匹配、表达式求值','数据结构'],
+          ['网页：给作品页加导航与滚动效果','网页'],
+          ['本周验收：写完的 .c 全部编译通过，一个不落','验收']
+        ]}
+      ]},
+      {key:'2027-08', label:'2027 年 8 月', weeks:[
+        {w:'第 1 周', t:[
+          ['数据结构：循环队列判空判满（留空位 vs 加计数器）','数据结构'],
+          ['数据结构：串的 BF 与 KMP，手推 next 数组','数据结构'],
+          ['网页：JS 基础语法与 DOM 操作','网页']
+        ]},
+        {w:'第 2 周', t:[
+          ['数据结构：递归原理与转非递归（用栈模拟）','数据结构'],
+          ['网页：事件绑定与 fetch 请求，做一次接口调用','网页']
+        ]},
+        {w:'第 3 周', t:[
+          ['综合小项目：链表 + 栈 + 队列做一个命令行通讯录','数据结构'],
+          ['网页：作品集站 3 个页面（首页／项目／关于）','网页']
+        ]},
+        {w:'第 4 周', t:[
+          ['作品集上线 GitHub Pages，拿到可访问链接','网页'],
+          ['阶段验收：20 个 .c 文件 + 一个能发出去的链接','验收'],
+          ['写 8 月复盘：数据结构哪些章还不熟','数据结构']
+        ]}
+      ]}
+    ]
+  },
+  {
+    id:'s5', name:'大三上 · 数据结构一轮', range:'2027.09 — 2028.01', months:[
+      {key:'2027-09', label:'2027 年 9 月', weeks:[
+        {w:'第 1 周', t:[
+          ['树的概念与术语，二叉树五个性质','数据结构'],
+          ['性质计算题 10 道（结点数、高度、叶子数）','数据结构'],
+          ['开学选课与课程考核方式确认','学分']
+        ]},
+        {w:'第 2 周', t:[
+          ['二叉链表存储结构，前序建树与括号表示法建树','数据结构'],
+          ['建树代码手写 3 遍，不看答案','数据结构']
+        ]},
+        {w:'第 3 周', t:[
+          ['先序／中序／后序遍历（递归版），手写 3 遍','数据结构'],
+          ['跟着课堂进度写作业，不攒到期末','学分']
+        ]},
+        {w:'第 4 周', t:[
+          ['遍历练习题 10 道，看到树就能写出三种序列','数据结构'],
+          ['本月小结：树的前四章整理成一页图','数据结构']
+        ]}
+      ]},
+      {key:'2027-10', label:'2027 年 10 月', weeks:[
+        {w:'第 1 周', t:[
+          ['非递归遍历：用栈模拟三种遍历','数据结构'],
+          ['层序遍历：用队列，按层输出','数据结构']
+        ]},
+        {w:'第 2 周', t:[
+          ['由两种遍历序列构造二叉树（前中、中后、中层）','数据结构'],
+          ['构造题 6 道，画图 + 写代码各一半','数据结构']
+        ]},
+        {w:'第 3 周', t:[
+          ['递归四件套：树高、结点数、叶子数、左右子树交换','数据结构'],
+          ['把四个函数写在同一份代码里，能编译能跑','数据结构']
+        ]},
+        {w:'第 4 周', t:[
+          ['哈夫曼树与哈夫曼编码，构造带权路径长度','数据结构'],
+          ['验收：30 秒内写出任意树的三种遍历','验收']
+        ]}
+      ]},
+      {key:'2027-11', label:'2027 年 11 月', weeks:[
+        {w:'第 1 周', t:[
+          ['图的概念、邻接矩阵与邻接表互转','数据结构'],
+          ['两种存储结构各写一遍建图代码','数据结构']
+        ]},
+        {w:'第 2 周', t:[
+          ['DFS 递归实现与 BFS 队列实现','数据结构'],
+          ['遍历序列手推 4 道图','数据结构']
+        ]},
+        {w:'第 3 周', t:[
+          ['图存储与遍历的课程作业，当周交','学分'],
+          ['补：连通分量与生成树概念','数据结构']
+        ]},
+        {w:'第 4 周', t:[
+          ['一页纸对比：邻接矩阵 vs 邻接表的时空代价','数据结构'],
+          ['本月错题整理进错题本','数据结构']
+        ]}
+      ]},
+      {key:'2027-12', label:'2027 年 12 月', weeks:[
+        {w:'第 1 周', t:[
+          ['Prim 与 Kruskal，并查集实现','数据结构'],
+          ['最小生成树手推 3 道，写代码 1 道','数据结构']
+        ]},
+        {w:'第 2 周', t:[
+          ['Dijkstra（邻接矩阵版），单源最短路径手推','数据结构'],
+          ['把 dist／path 数组变化过程画成表格','数据结构']
+        ]},
+        {w:'第 3 周', t:[
+          ['Floyd 与三重循环，表格法手推 3 道','数据结构'],
+          ['拓扑排序与关键路径，认识即可','数据结构']
+        ]},
+        {w:'第 4 周', t:[
+          ['六级二刷报名（若 6 月未到 480）','六级'],
+          ['本月错题整理，图论部分单独建一页','数据结构']
+        ]}
+      ]},
+      {key:'2028-01', label:'2028 年 1 月', weeks:[
+        {w:'第 1 周', t:[
+          ['查找：顺序、二分、分块，算 ASL','数据结构'],
+          ['二分查找代码手写，注意边界与循环条件','数据结构']
+        ]},
+        {w:'第 2 周', t:[
+          ['二叉排序树：查找、插入、删除三种情况','数据结构'],
+          ['哈希表：除留余数、线性探测、装填因子','数据结构']
+        ]},
+        {w:'第 3 周', t:[
+          ['排序：插入、希尔、冒泡、快速（代码 + 一趟手推）','数据结构'],
+          ['快排划分过程手推 3 道','数据结构']
+        ]},
+        {w:'第 4 周', t:[
+          ['排序：选择、堆、归并、基数','数据结构'],
+          ['复杂度与稳定性对照表，能默写','数据结构'],
+          ['数据结构一轮完成，开始排 3 月二轮计划','数据结构']
+        ]}
+      ]}
+    ]
+  },
+  {
+    id:'s6', name:'转段冲刺 · 二轮三轮', range:'2028.02 — 2028.04　硬门槛', months:[
+      {key:'2028-02', label:'2028 年 2 月 · 寒假', weeks:[
+        {w:'第 1 周', t:[
+          ['补漏：广义表、稀疏矩阵','数据结构'],
+          ['转段考往年真题第 1 套（120 分钟完整计时）','转段考']
+        ]},
+        {w:'第 2 周', t:[
+          ['做「40 个考点自查表」，逐条标绿黄红','转段考'],
+          ['C 语言二轮：指针、函数、数组三重点重写代码','C语言']
+        ]},
+        {w:'第 3 周', t:[
+          ['转段考往年真题第 2 套，严格按考试时间','转段考'],
+          ['错题全部归到考点表，看哪块红得最多','转段考']
+        ]},
+        {w:'第 4 周', t:[
+          ['开学前定 3 月二轮清单：红考点每天 2 个','规划'],
+          ['把准考证、身份证、考场路线提前确认','转段考']
+        ]}
+      ]},
+      {key:'2028-03', label:'2028 年 3 月', weeks:[
+        {w:'第 1 周', t:[
+          ['二轮：只攻红色考点，每天 2 个','转段考'],
+          ['每个红考点配 5 道题，当场做完当场对','转段考']
+        ]},
+        {w:'第 2 周', t:[
+          ['二轮：黄色考点收尾','转段考'],
+          ['每周 1 套限时模拟（120 分钟完整卷）','转段考']
+        ]},
+        {w:'第 3 周', t:[
+          ['手写提速：每题 15 分钟内写完，专项练 10 题','转段考'],
+          ['C 语言易错点默写：sizeof、指针加减、字符串函数','C语言']
+        ]},
+        {w:'第 4 周', t:[
+          ['模拟 120 分钟完整卷，目标 75 分以上','转段考'],
+          ['本月复盘：速度还是准确率更拖后腿','转段考']
+        ]}
+      ]},
+      {key:'2028-04', label:'2028 年 4 月', weeks:[
+        {w:'第 1 周', t:[
+          ['复盘错题本，重写 10 个高频函数','转段考'],
+          ['走一遍大纲「对算法的要求」五条，逐条手写','转段考']
+        ]},
+        {w:'第 2 周', t:[
+          ['真题第 3 套 + 上机把五条算法全部跑通','转段考'],
+          ['熟悉答题卡与机考环境（若为上机）','转段考']
+        ]},
+        {w:'第 3 周', t:[
+          ['考前 3 天只做真题，不加新知识点','转段考'],
+          ['体检、报名材料、证件再核一遍','规划']
+        ]},
+        {w:'第 4 周', t:[
+          ['转段考（2028 年 4 月，具体日期待学校通知）','转段考'],
+          ['考完当天开始毕设选题','毕设']
+        ]}
+      ]}
+    ]
+  },
+  {
+    id:'s7', name:'毕设 + 网页后端', range:'2028.05 — 2028.06', months:[
+      {key:'2028-05', label:'2028 年 5 月', weeks:[
+        {w:'第 1 周', t:[
+          ['毕设开题：图书或学生信息管理系统','毕设'],
+          ['列需求清单与功能表，报给指导老师','毕设']
+        ]},
+        {w:'第 2 周', t:[
+          ['网页：Flask 或 Express 后端搭起，路由 + 模板','网页'],
+          ['先跑通一个能返回页面的最小后端','网页']
+        ]},
+        {w:'第 3 周', t:[
+          ['网页：SQLite 建表，写增删改查四条 SQL','网页'],
+          ['把建表语句与字段说明写进毕设文档','毕设']
+        ]},
+        {w:'第 4 周', t:[
+          ['毕设原型打通：前端页面能读写数据库','毕设'],
+          ['本月复盘：后端哪块最卡，6 月重点补','网页']
+        ]}
+      ]},
+      {key:'2028-06', label:'2028 年 6 月', weeks:[
+        {w:'第 1 周', t:[
+          ['安全四讲①：SQL 注入演示与参数化修复','网页'],
+          ['在自己的接口上实际打一次注入，再修好','网页']
+        ]},
+        {w:'第 2 周', t:[
+          ['安全四讲②：XSS 演示与转义输出','网页'],
+          ['安全四讲③：CSRF 与 token 校验','网页']
+        ]},
+        {w:'第 3 周', t:[
+          ['安全四讲④：密码存储 MD5 → bcrypt 加盐','网页'],
+          ['期末复习，专业课优先','学分']
+        ]},
+        {w:'第 4 周', t:[
+          ['期末与毕设中期检查','毕设'],
+          ['把四讲写成一篇笔记，将来面试能用','网页']
+        ]}
+      ]}
+    ]
+  },
+  {
+    id:'s8', name:'入学前暑假 · 作品与 C++', range:'2028.07 — 2028.08', months:[
+      {key:'2028-07', label:'2028 年 7 月', weeks:[
+        {w:'第 1 周', t:[
+          ['C++：引用、函数重载、namespace、iostream','C++'],
+          ['小程序：注册个人主体，装开发者工具','小程序']
+        ]},
+        {w:'第 2 周', t:[
+          ['C++：类与对象、构造析构函数','C++'],
+          ['小程序：跑通官方示例，改出第一个页面','小程序']
+        ]},
+        {w:'第 3 周', t:[
+          ['C++：运算符重载，写一个分数类','C++'],
+          ['小程序：列表与详情页跳转','小程序']
+        ]},
+        {w:'第 4 周', t:[
+          ['C++：继承与多态、虚函数','C++'],
+          ['本月小结：C 与 C++ 的五个关键差别写清楚','C++']
+        ]}
+      ]},
+      {key:'2028-08', label:'2028 年 8 月', weeks:[
+        {w:'第 1 周', t:[
+          ['C++：STL 容器 vector／map／string','C++'],
+          ['C++：智能指针与 RAII 概念','C++']
+        ]},
+        {w:'第 2 周', t:[
+          ['用 C++ 重写数据结构三章（链表／栈队列／树）','C++'],
+          ['对比 C 版本，记下写法差异','C++']
+        ]},
+        {w:'第 3 周', t:[
+          ['小程序：云开发与真机预览','小程序'],
+          ['小程序：提交审核前自查类目与备案要求','小程序']
+        ]},
+        {w:'第 4 周', t:[
+          ['网页：域名 + 部署 + HTTPS 上线','网页'],
+          ['入学前总复盘：作品、证书、代码库各整理一份','规划']
+        ]}
+      ]}
+    ]
+  },
+  {
+    id:'s9', name:'本科阶段 · 上海应技大', range:'2028.09 — 2030.06', months:[
+      {key:'2028-09', label:'2028 年 9 月 · 入学', weeks:[
+        {w:'第 1 周', t:[
+          ['报到、选课，摸清每门课的考核方式','学分'],
+          ['把课程表与转段后的学分要求对一遍','规划']
+        ]},
+        {w:'第 2 周', t:[
+          ['补数学：高等数学起步（极限与导数）','学分'],
+          ['跟上本科数据结构与算法课，作业不拖','学分']
+        ]},
+        {w:'第 3 周', t:[
+          ['线性代数起步：矩阵运算与行列式','学分'],
+          ['确定一个长期方向：安全运维还是开发','规划']
+        ]},
+        {w:'第 4 周', t:[
+          ['本月复盘：本科节奏比专科快多少，怎么补','规划'],
+          ['把 C++ 与数据结构旧代码重跑一遍','C++']
+        ]}
+      ]},
+      {key:'2029-03', label:'2029 年 3 月 · 关键节点', weeks:[
+        {w:'本月', t:[
+          ['方向决断：安全运维就业 or 考研（二者只选一条主线）','规划'],
+          ['按选择倒排：考证／实习／考研科目时间表','规划']
+        ]}
+      ]},
+      {key:'2029-09', label:'2029 年 9 月 · 关键节点', weeks:[
+        {w:'本月', t:[
+          ['考研冲刺（12 月初试）或秋招投递','规划'],
+          ['简历定稿，项目与证书各写三条','规划']
+        ]}
+      ]},
+      {key:'2030-06', label:'2030 年 6 月 · 终点', weeks:[
+        {w:'本月', t:[
+          ['本科毕业，拿到学位证','规划']
+        ]}
+      ]}
+    ]
+  }
+];
+
+/* 补全任务 id / 周任务 / 月任务 */
+PLAN.forEach(stage=>{
+  stage.months.forEach(m=>{
+    m.weeks.forEach((wk, wi)=>{
+      wk.t = wk.t.map((t, ti)=>({
+        id: stage.id + '|' + m.key + '|w' + wi + '|' + ti,
+        text: t[0],
+        tag: t[1] || '规划'
+      }));
+    });
+    m.tasks = m.weeks.flatMap(w=>w.t);
+  });
+});
+
+/* ===================== 状态 ===================== */
+const KEY = 'study-plan-v1';
+let done = {};
+try { done = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch(e){ done = {}; }
+
+function save(){
+  try { localStorage.setItem(KEY, JSON.stringify(done)); } catch(e){}
+}
+
+/* 旧版按月排序的任务 id（无周维度）已失效，清理一次 */
+(function(){
+  let dirty = false;
+  Object.keys(done).forEach(k=>{ if(k.indexOf('|w') === -1){ delete done[k]; dirty = true; } });
+  if(dirty) save();
+})();
+
+const ALL_TASKS = PLAN.flatMap(s=>s.months.flatMap(m=>m.tasks));
+const TOTAL = ALL_TASKS.length;
+
+function nowKey(){
+  const d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0');
+}
+const NOW = nowKey();
+
+/* ===================== 渲染 ===================== */
+const board = document.getElementById('board');
+
+function el(tag, cls, text){
+  const n = document.createElement(tag);
+  if(cls) n.className = cls;
+  if(text != null) n.textContent = text;
+  return n;
+}
+
+function makeTask(task){
+  const lab = el('label','task' + (done[task.id] ? ' done' : ''));
+  lab.dataset.id = task.id;
+
+  const input = document.createElement('input');
+  input.type = 'checkbox';
+  input.checked = !!done[task.id];
+  input.setAttribute('aria-label', task.text);
+
+  const box = el('span','box');
+  const txt = el('span','txt', task.text);
+  const tag = el('span','tag', task.tag);
+  const tint = TAG_TINT[task.tag] || TAG_TINT['规划'];
+  tag.style.background = tint[0];
+  tag.style.color = tint[1];
+
+  lab.appendChild(input);
+  lab.appendChild(box);
+  lab.appendChild(txt);
+  lab.appendChild(tag);
+
+  input.addEventListener('change', ()=>{
+    if(input.checked){ done[task.id] = 1; lab.classList.add('done'); }
+    else { delete done[task.id]; lab.classList.remove('done'); }
+    save();
+    refreshProgress();
+    applyFilter();
+  });
+
+  return lab;
+}
+
+function build(){
+  PLAN.forEach((stage, si)=>{
+    const sec = el('section','stage');
+    sec.dataset.stage = stage.id;
+
+    const dot = el('i','stage-dot');
+    sec.appendChild(dot);
+
+    const head = el('div','stage-head');
+    head.appendChild(el('span','stage-idx', String(si+1).padStart(2,'0')));
+    head.appendChild(el('span','stage-name', stage.name));
+    head.appendChild(el('span','stage-range', stage.range));
+    sec.appendChild(head);
+
+    const prog = el('div','stage-prog');
+    const bar = el('div','bar');
+    const fill = el('i');
+    fill.dataset.fill = 'stage';
+    bar.appendChild(fill);
+    const num = el('span','bar-num','0 / 0');
+    prog.appendChild(bar);
+    prog.appendChild(num);
+    sec.appendChild(prog);
+
+    const months = el('div','months');
+    stage.months.forEach(m=>{
+      const group = el('div','mgroup');
+      group.dataset.month = m.key;
+      if(m.key === NOW) group.classList.add('now');
+
+      const mh = el('div','mhead');
+      mh.appendChild(el('h3', null, m.label));
+      if(m.key === NOW) mh.appendChild(el('span','badge','当前'));
+      mh.appendChild(el('span','mcount', m.tasks.length + ' 项 · ' + m.weeks.length + ' 周'));
+      group.appendChild(mh);
+
+      const grid = el('div','mgrid');
+      m.weeks.forEach(wk=>{
+        const card = el('div','card');
+        card.dataset.month = m.key;
+        if(m.key === NOW) card.classList.add('now');
+        const ft = wk.t[0] && wk.t[0].tag;
+        const tnt = TAG_TINT[ft] || TAG_TINT['规划'];
+        card.style.setProperty('--tc', tnt[1]);
+
+        const ch = el('div','card-head');
+        ch.appendChild(el('span','wk-name', wk.w));
+        ch.appendChild(el('span','wk-num','0 / ' + wk.t.length));
+        card.appendChild(ch);
+
+        wk.t.forEach(t=> card.appendChild(makeTask(t)));
+        grid.appendChild(card);
+      });
+      group.appendChild(grid);
+      months.appendChild(group);
+    });
+    sec.appendChild(months);
+    board.appendChild(sec);
+  });
+}
+
+/* ===================== 进度 ===================== */
+function refreshProgress(){
+  const total = TOTAL;
+  const dn = ALL_TASKS.filter(t=>done[t.id]).length;
+  const rate = total ? Math.round(dn/total*100) : 0;
+
+  document.getElementById('sDone').textContent = dn;
+  document.getElementById('sLeft').textContent = total - dn;
+  document.getElementById('sRate').textContent = rate + '%';
+
+  const C = 2 * Math.PI * 25;
+  const fg = document.getElementById('ringFg');
+  fg.setAttribute('stroke-dasharray', C.toFixed(1));
+  fg.setAttribute('stroke-dashoffset', (C * (1 - rate/100)).toFixed(1));
+
+  document.querySelectorAll('.stage').forEach(sec=>{
+    const id = sec.dataset.stage;
+    const stage = PLAN.find(s=>s.id===id);
+    const ts = stage.months.flatMap(m=>m.tasks);
+    const d = ts.filter(t=>done[t.id]).length;
+    const p = ts.length ? d/ts.length : 0;
+    sec.querySelector('[data-fill="stage"]').style.width = (p*100) + '%';
+    sec.querySelector('.bar-num').textContent = d + ' / ' + ts.length;
+    sec.classList.toggle('is-clear', ts.length>0 && d===ts.length);
+    sec.classList.toggle('is-active', stage.months.some(m=>m.key===NOW));
+  });
+
+  document.querySelectorAll('.card').forEach(card=>{
+    const ts = Array.from(card.querySelectorAll('.task')).map(t=>t.dataset.id);
+    const d = ts.filter(id=>done[id]).length;
+    const num = card.querySelector('.wk-num');
+    if(num) num.textContent = d + ' / ' + ts.length;
+    card.classList.toggle('is-clear', ts.length>0 && d===ts.length);
+  });
+}
+
+/* ===================== 筛选 ===================== */
+const fStage = document.getElementById('fStage');
+const fMonth = document.getElementById('fMonth');
+const fStatus = document.getElementById('fStatus');
+
+function fillFilters(){
+  fStage.appendChild(new Option('全部学期','all'));
+  PLAN.forEach(s=> fStage.appendChild(new Option(s.name, s.id)));
+
+  fMonth.appendChild(new Option('全部月份','all'));
+  PLAN.forEach(s=>{
+    s.months.forEach(m=> fMonth.appendChild(new Option(m.label, m.key)));
+  });
+}
+
+function applyFilter(){
+  const sv = fStage.value, mv = fMonth.value, st = fStatus.value;
+
+  document.querySelectorAll('.stage').forEach(sec=>{
+    const sid = sec.dataset.stage;
+    const stage = PLAN.find(s=>s.id===sid);
+    const stageHit = (sv==='all' || sv===sid);
+
+    let visibleMonths = 0;
+
+    sec.querySelectorAll('.mgroup').forEach(g=>{
+      const mkey = g.dataset.month;
+      const monthHit = (mv==='all' || mv===mkey);
+
+      g.querySelectorAll('.task').forEach(task=>{
+        const isDone = !!done[task.dataset.id];
+        const statusHit = (st==='all') || (st==='done' && isDone) || (st==='todo' && !isDone);
+        task.style.display = (stageHit && monthHit && statusHit) ? '' : 'none';
+      });
+
+      // 周卡内是否还有可见任务
+      let anyVisible = false;
+      g.querySelectorAll('.card').forEach(card=>{
+        const vis = Array.from(card.querySelectorAll('.task')).some(t=>t.style.display !== 'none');
+        card.style.display = vis ? '' : 'none';
+        if(vis) anyVisible = true;
+      });
+
+      const showGroup = stageHit && monthHit && anyVisible;
+      g.style.display = showGroup ? '' : 'none';
+      if(showGroup) visibleMonths++;
+    });
+
+    // 选了具体月份，而本阶段没有这个月 → 整段隐藏
+    if(mv!=='all' && !stage.months.some(function(m){ return m.key===mv; })){
+      sec.style.display = 'none';
+      return;
+    }
+
+    sec.style.display = (stageHit && visibleMonths>0) ? '' : 'none';
+  });
+
+  // 全部阶段都被筛掉时，只显示一条全局提示
+  var anyStageVisible = Array.prototype.some.call(document.querySelectorAll('.stage'), function(s){
+    return s.style.display !== 'none';
+  });
+  var globalEmpty = document.getElementById('globalEmpty');
+  if(!anyStageVisible){
+    if(!globalEmpty){
+      globalEmpty = el('div','empty','当前筛选条件下没有任务');
+      globalEmpty.id = 'globalEmpty';
+      board.appendChild(globalEmpty);
+    }
+    globalEmpty.style.display = '';
+  } else if(globalEmpty){
+    globalEmpty.style.display = 'none';
+  }
+}
+
+/* ===================== 交互 ===================== */
+document.getElementById('btnReset').addEventListener('click', ()=>{
+  if(Object.keys(done).length === 0){ toast('还没有勾选任何任务'); return; }
+  if(!confirm('确定要清空全部勾选进度吗？这个操作不能撤销。')) return;
+  done = {};
+  save();
+  document.querySelectorAll('.task').forEach(t=>{
+    t.classList.remove('done');
+    const i = t.querySelector('input');
+    if(i) i.checked = false;
+  });
+  refreshProgress();
+  applyFilter();
+  toast('进度已清空');
+});
+
+document.getElementById('btnJump').addEventListener('click', ()=>{
+  const group = document.querySelector('.mgroup.now');
+  if(!group){ toast('当前月份不在规划范围内'); return; }
+  fStage.value = 'all'; fMonth.value = 'all'; fStatus.value = 'all';
+  applyFilter();
+  group.scrollIntoView({behavior:'smooth', block:'start'});
+  group.classList.add('flash');
+  setTimeout(()=> group.classList.remove('flash'), 1300);
+});
+
+[fStage, fMonth, fStatus].forEach(s=> s.addEventListener('change', applyFilter));
+
+let toastTimer = null;
+function toast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=> t.classList.remove('show'), 1800);
+}
+
+/* ===================== 启动 ===================== */
+build();
+document.getElementById('subLine').textContent =
+  '高本贯通成长路线 · 2026.12 — 2030.06　共 ' + PLAN.length + ' 个阶段';
+fillFilters();
+refreshProgress();
+applyFilter();
+
+// 勾选同步：多标签页
+window.addEventListener('storage', e=>{
+  if(e.key !== KEY) return;
+  try { done = JSON.parse(e.newValue || '{}') || {}; } catch(err){ done = {}; }
+  document.querySelectorAll('.task').forEach(t=>{
+    const on = !!done[t.dataset.id];
+    t.classList.toggle('done', on);
+    const i = t.querySelector('input');
+    if(i) i.checked = on;
+  });
+  refreshProgress();
+  applyFilter();
+});
+
+/* ===================== 学习时钟 ===================== */
+const CKEY = 'study-clock-v1';
+const SUBJECTS = ['C语言','数据结构','HCIP','六级','网页','小程序','C++','转段考','其他'];
+
+let clockState = { subj:'C语言', running:false, startTs:0, acc:0 };
+let logs = [];
+
+try{
+  const raw = JSON.parse(localStorage.getItem(CKEY) || '{}');
+  if(raw && raw.clock) clockState = Object.assign(clockState, raw.clock);
+  if(raw && Array.isArray(raw.logs)) logs = raw.logs;
+}catch(e){}
+
+/* 超过 1 分钟没有心跳，说明页面早就关了：把那段时间结算掉并停止计时 */
+(function(){
+  if(!clockState.running) return;
+  var last = clockState.lastSeen || clockState.startTs || 0;
+  if(!last || Date.now() - last > 60000){
+    var spent = last ? Math.max(0, last - clockState.startTs) : 0;
+    clockState.acc = (clockState.acc || 0) + spent;
+    clockState.running = false;
+    clockState.startTs = 0;
+    persistClock();
+  }
+})();
+
+const cEl = {
+  bar: document.getElementById('clockbar'),
+  subj: document.getElementById('cSubject'),
+  time: document.getElementById('cTime'),
+  toggle: document.getElementById('cToggle'),
+  save: document.getElementById('cSave'),
+  today: document.getElementById('cToday'),
+  week: document.getElementById('cWeek'),
+  all: document.getElementById('cAll'),
+  list: document.getElementById('logList'),
+  sum: document.getElementById('logSum'),
+  clear: document.getElementById('logClear')
+};
+
+SUBJECTS.forEach(s=> cEl.subj.appendChild(new Option(s, s)));
+cEl.subj.value = clockState.subj || 'C语言';
+
+function persistClock(){
+  try{
+    localStorage.setItem(CKEY, JSON.stringify({
+      clock: { subj: clockState.subj, running: clockState.running, startTs: clockState.startTs, acc: clockState.acc, lastSeen: clockState.lastSeen },
+      logs: logs
+    }));
+  }catch(e){}
+}
+
+function elapsed(){
+  if(!clockState.running) return clockState.acc || 0;
+  var from = clockState.startTs || clockState.lastSeen || Date.now();
+  return (clockState.acc || 0) + Math.max(0, Date.now() - from);
+}
+
+function pad2(n){ return String(n).padStart(2,'0'); }
+function fmtHMS(ms){
+  const t = Math.floor(ms/1000);
+  return pad2(Math.floor(t/3600)) + ':' + pad2(Math.floor(t % 3600 / 60)) + ':' + pad2(t % 60);
+}
+function fmtDur(ms){
+  const t = Math.floor(ms/60000);
+  if(t < 1) return Math.floor(ms/1000) + ' 秒';
+  const h = Math.floor(t/60), m = t % 60;
+  if(!h) return m + ' 分钟';
+  return h + ' 小时' + (m ? ' ' + m + ' 分' : '整');
+}
+function fmtShort(ms){
+  const t = Math.round(ms/60000);
+  if(t < 1) return '0m';
+  if(t < 60) return t + 'm';
+  const h = Math.floor(t/60), m = t % 60;
+  return h + 'h' + (m ? m + 'm' : '');
+}
+function startOfDay(ts){
+  const d = new Date(ts); d.setHours(0,0,0,0); return d.getTime();
+}
+function startOfWeek(){
+  const d = new Date();
+  const shift = (d.getDay() + 6) % 7;
+  d.setDate(d.getDate() - shift);
+  d.setHours(0,0,0,0);
+  return d.getTime();
+}
+function sumLogs(from){
+  return logs.filter(r=> r.ts >= from).reduce((a,b)=> a + b.ms, 0);
+}
+function stamp(ts){
+  const d = new Date(ts);
+  const hhmm = pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  const diff = Math.round((startOfDay(Date.now()) - startOfDay(ts)) / 86400000);
+  if(diff === 0) return '今天 ' + hhmm;
+  if(diff === 1) return '昨天 ' + hhmm;
+  return (d.getMonth()+1) + '月' + d.getDate() + '日 ' + hhmm;
+}
+
+function renderTimer(){
+  const ms = elapsed();
+  cEl.time.textContent = fmtHMS(ms);
+  cEl.bar.classList.toggle('playing', !!clockState.running);
+  cEl.toggle.textContent = clockState.running ? '暂停' : (ms > 500 ? '继续' : '开始');
+  cEl.save.disabled = !(ms > 20000);
+  cEl.today.textContent = fmtShort(sumLogs(startOfDay(Date.now())));
+  cEl.week.textContent = fmtShort(sumLogs(startOfWeek()));
+  cEl.all.textContent = fmtShort(logs.reduce((a,b)=> a + b.ms, 0));
+}
+
+function renderLogs(){
+  cEl.list.innerHTML = '';
+  if(!logs.length){
+    const e = document.createElement('div');
+    e.className = 'log-empty';
+    e.textContent = '还没有记录。选好内容点「开始」，结束时记一笔，会自动存档。';
+    cEl.list.appendChild(e);
+    cEl.sum.textContent = '共 0 次';
+    return;
+  }
+  const total = logs.reduce((a,b)=> a + b.ms, 0);
+  cEl.sum.textContent = '共 ' + logs.length + ' 次 · ' + fmtDur(total);
+
+  logs.forEach(r=>{
+    const row = document.createElement('div'); row.className = 'rec';
+
+    const tag = document.createElement('span');
+    tag.className = 'rec-tag';
+    tag.textContent = r.subj;
+    const tint = TAG_TINT[r.subj] || TAG_TINT['规划'];
+    tag.style.background = tint[0];
+    tag.style.color = tint[1];
+
+    const dur = document.createElement('span');
+    dur.className = 'rec-dur';
+    dur.textContent = fmtDur(r.ms);
+
+    const when = document.createElement('span');
+    when.className = 'rec-when';
+    when.textContent = stamp(r.ts);
+
+    const del = document.createElement('button');
+    del.className = 'rec-del';
+    del.type = 'button';
+    del.textContent = '×';
+    del.setAttribute('aria-label', '删除这条记录');
+    del.addEventListener('click', ()=>{
+      logs = logs.filter(x=> x.id !== r.id);
+      persistClock(); renderLogs(); renderTimer();
+      toast('已删除一条记录');
+    });
+
+    row.appendChild(tag); row.appendChild(dur); row.appendChild(when); row.appendChild(del);
+    cEl.list.appendChild(row);
+  });
+}
+
+cEl.toggle.addEventListener('click', ()=>{
+  if(!clockState.running){
+    clockState.running = true;
+    clockState.startTs = Date.now();
+    clockState.lastSeen = Date.now();
+    clockState.subj = cEl.subj.value;
+    persistClock(); renderTimer();
+  }else{
+    clockState.acc = elapsed();
+    clockState.running = false;
+    clockState.startTs = 0;
+    persistClock(); renderTimer();
+  }
+});
+
+cEl.subj.addEventListener('change', ()=>{
+  clockState.subj = cEl.subj.value;
+  persistClock();
+});
+
+cEl.save.addEventListener('click', ()=>{
+  const ms = elapsed();
+  if(ms < 20000){ toast('不足 20 秒，先不计入'); return; }
+
+  if(clockState.running){
+    clockState.acc = ms;
+    clockState.running = false;
+    clockState.startTs = 0;
+  }
+
+  logs.unshift({
+    id: 'r' + Date.now() + Math.random().toString(36).slice(2,6),
+    subj: clockState.subj || cEl.subj.value,
+    ms: ms,
+    ts: Date.now()
+  });
+
+  clockState.acc = 0;
+  persistClock();
+  renderLogs();
+  renderTimer();
+  toast('已记录 ' + fmtDur(ms) + ' · ' + clockState.subj);
+});
+
+cEl.clear.addEventListener('click', ()=>{
+  if(!logs.length){ toast('还没有任何记录'); return; }
+  if(!confirm('确定清空全部学习记录吗？此操作不可撤销。')) return;
+  logs = [];
+  persistClock(); renderLogs(); renderTimer();
+  toast('学习记录已清空');
+});
+
+setInterval(()=>{ if(clockState.running) renderTimer(); }, 1000);
+
+/* 每 5 秒记一次心跳，页面被关掉时才能知道"最后一次还活着"是什么时候 */
+setInterval(function(){
+  if(!clockState.running) return;
+  clockState.lastSeen = Date.now();
+  persistClock();
+}, 5000);
+
+renderLogs();
+renderTimer();
+</script>
+</body>
+</html>
